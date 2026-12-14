@@ -637,6 +637,7 @@ document.querySelectorAll('.slide[data-anim]').forEach(s => {
   function onKey(e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key;
+    if (reading) return;
     if (ovOpen) return ovKey(e);
     if (k === 'Escape' || k === 'o' || k === 'O') { e.preventDefault(); openOv(); return; }
     if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); next(); }
@@ -649,7 +650,7 @@ document.querySelectorAll('.slide[data-anim]').forEach(s => {
   }
   document.addEventListener('keydown', onKey);
   document.addEventListener('click', e => {
-    if (ovOpen || e.target.closest('a, button, [data-noclick]')) return;
+    if (ovOpen || reading || e.target.closest('a, button, [data-noclick]')) return;
     if (e.clientX < innerWidth * (TOUCH ? 0.3 : 0.12)) prev(); else next();
   });
   document.getElementById('bprev').onclick = prev;
@@ -664,7 +665,7 @@ document.querySelectorAll('.slide[data-anim]').forEach(s => {
   addEventListener('touchend', e => {
     if (tx === null) return;
     const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
-    if (ovOpen || (window.visualViewport && visualViewport.scale > 1.05)) return;
+    if (ovOpen || reading || (window.visualViewport && visualViewport.scale > 1.05)) return;
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) (dx < 0 ? next : prev)();
   });
 
@@ -730,6 +731,47 @@ document.querySelectorAll('.slide[data-anim]').forEach(s => {
     window.print();
   }
   document.getElementById('pdfbtn').onclick = exportPDF;
+
+  /* ---------- Mobil olvasó nézet: álló, keskeny képernyőn a diák egymás alatt, végállapotban ---------- */
+  var reading = false;
+  const reader = document.createElement('div');
+  reader.className = 'reader';
+  reader.innerHTML = `<div class="rd-head"><a class="rd-back" href="../">← Témák</a><div class="rd-t"><h3></h3><p>${slides.length} dia · görgess lefelé</p></div></div><div class="rd-list"></div><p class="rd-tip">Fordítsd el a telefont az animált, lapozható nézethez.</p>`;
+  reader.querySelector('h3').textContent = document.title.split(' – ')[0];
+  document.body.appendChild(reader);
+  const rdList = reader.querySelector('.rd-list');
+  const portraitMQ = matchMedia('(orientation: portrait) and (max-width: 820px)');
+  let lastRead = 0;
+  function sizeReader() { const f = rdList.querySelector('.tframe'); if (f) reader.style.setProperty('--ts', f.clientWidth / 1600); }
+  function syncReader() {
+    const want = portraitMQ.matches;
+    if (want === reading) { if (reading) sizeReader(); return; }
+    if (want) {
+      if (!rdList.children.length) slides.forEach((sl, i) => {
+        const d = document.createElement('div');
+        d.className = 'rd-item';
+        d.innerHTML = `<div class="tframe"><div class="tscale pagebg"></div></div><span class="cap"><b>${i + 1}</b>${sl.dataset.title}</span>`;
+        const c = staticClone(i);
+        c.querySelectorAll('iframe, video').forEach(el => el.remove());
+        d.querySelector('.tscale').appendChild(c);
+        rdList.appendChild(d);
+      });
+      if (ovOpen) closeOv();
+      reading = true; lastRead = Math.max(cur, 0); document.body.classList.add('reading');
+      sizeReader();
+      if (cur > 0) rdList.children[cur].scrollIntoView({ block: 'center' });
+    } else {
+      reading = false; document.body.classList.remove('reading');
+      go(lastRead); fit();
+    }
+  }
+  reader.addEventListener('scroll', () => {
+    const mid = innerHeight / 2; let bd = Infinity;
+    [...rdList.children].forEach((el, i) => { const r = el.getBoundingClientRect(); const dd = Math.abs((r.top + r.bottom) / 2 - mid); if (dd < bd) { bd = dd; lastRead = i; } });
+  }, { passive: true });
+  portraitMQ.addEventListener ? portraitMQ.addEventListener('change', syncReader) : portraitMQ.addListener(syncReader);
+  addEventListener('resize', () => { if (reading) sizeReader(); });
+  setTimeout(syncReader, 0);
 
   /* ---------- Előadói nézet (külön ablak, a közönség nem látja) ---------- */
   const durs = slides.map(s => Number(s.dataset.dur) || 0);

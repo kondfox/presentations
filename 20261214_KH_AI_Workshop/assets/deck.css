@@ -971,3 +971,28 @@ h2 { letter-spacing: -.035em; }
 /* Falbontás v3: csak az animáció */
 .falbontas .fb-grid { grid-template-columns: 1fr; place-items: center; margin-top: 0; }
 .falbontas .fb-gif img { width: auto; max-width: 100%; height: 640px; max-height: 100%; }
+
+/* ---------- Világos háttér a bélyegképekhez, PDF-hez és az olvasó nézethez ---------- */
+.pagebg { background: #fff url("watercolor-slide.jpg") center / cover no-repeat; }
+
+/* ---------- Mobil: álló telefonon görgethető olvasó nézet ---------- */
+.reader { position: fixed; inset: 0; z-index: 15; display: none; overflow-y: auto; -webkit-overflow-scrolling: touch; cursor: default;
+  background: #f4f8fc; padding: 0 12px calc(28px + env(safe-area-inset-bottom)); }
+body.reading .reader { display: block; }
+body.reading .viewport, body.reading .chrome, body.reading .bar, body.reading .backdrop, body.reading .homelink, body.reading .rot { display: none !important; }
+.rd-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 12px; margin: 0 -12px 14px; padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+  background: rgba(255, 255, 255, .92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.rd-back { flex: none; font-size: 14px; font-weight: 600; color: var(--fg); text-decoration: none; padding: 8px 12px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line-strong); }
+.rd-t h3 { margin: 0; font-size: 16px; font-weight: 700; color: var(--fg); }
+.rd-t p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.rd-item { margin: 0 0 18px; }
+.rd-item .tframe { border-width: 1px; border-radius: 10px; box-shadow: 0 10px 24px -16px rgba(0, 46, 82, .5); }
+.rd-item .cap { display: block; margin-top: 7px; font-size: 13px; color: var(--muted); }
+.rd-item .cap b { color: var(--fg); margin-right: 6px; }
+.rd-tip { margin: 6px 0 0; text-align: center; font-size: 13px; color: var(--muted); }
+/* Fekvő telefon: a „← Témák” gomb a jobb oldali gombsáv tetejére kerül, hogy ne takarja a diát */
+@media (min-aspect-ratio: 16/9) {
+  body.touch .homelink { left: auto; right: 6px; top: 8px; width: 46px; height: 42px; padding: 0; justify-content: center; font-size: 0; border-radius: 12px; }
+  body.touch .homelink::before { display: none; }
+  body.touch .homelink::after { content: "⌂"; font-size: 22px; line-height: 1; }
+}
