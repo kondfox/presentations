@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rólam – Automatizáció AI segítséggel</title>
+<link rel="stylesheet" href="../assets/deck.css">
+</head>
+<body>
+<div class="backdrop"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+<a class="homelink" href="../">← Témák</a>
+<div class="viewport"><div class="stage" id="stage">
+
+<section class="slide" data-title="Bemutatkozás" data-dur="30">
+  <div class="hello">
+    <div class="portrait"><div class="glow"></div><div class="frame"><img src="../assets/portrait.jpg" alt="Tamás Péter"></div></div>
+    <div class="me">
+      <p class="kicker in" style="--d:.15s;--kc:var(--trio)">Bemutatkozás</p>
+      <div class="hi in" style="--d:.2s">Sziasztok,</div>
+      <h1 class="in" style="--d:.3s">Tamás<br><span class="gt tri">Péter</span></h1>
+      <a class="qr-card in" style="--d:.9s" href="https://www.linkedin.com/in/tamas-peter-kond/" target="_blank" rel="noopener">
+        <div class="qr" data-qr="https://www.linkedin.com/in/tamas-peter-kond/"></div>
+        <div><div class="label">LinkedIn</div><div class="url">linkedin.com/in/tamas-peter-kond</div></div>
+      </a>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Rövid bemutatkozás, utána a szakmai háttér.</li>
+  </ul></aside>
+</section>
+
+<section class="slide" data-title="Szakmai háttér" data-dur="60" id="careerSlide">
+  <div class="head-between">
+    <div>
+      <p class="kicker in" style="--d:.1s">Bemutatkozás</p>
+      <h2 class="in" style="--d:.18s">Szakmai háttér</h2>
+    </div>
+    <div class="yrs-counter in" style="--d:.3s">
+      <div class="n"><span id="years">16</span><small>+</small></div>
+      <div class="cap">év szoftverfejlesztésben</div>
+    </div>
+  </div>
+  <div class="timeline" id="timeline"><div class="tl-track"><div class="fill"></div><div class="seps"></div></div></div>
+  <aside class="notes"><ul>
+    <li>8 év: iWiW, Freemail, Telekom.</li>
+    <li>5 év: Green Fox Academy.</li>
+    <li>1 év: Bridge.</li>
+    <li>2 év: Bobcats Coding.</li>
+    <li>Most: Attrecto.</li>
+  </ul></aside>
+</section>
+
+
+<section class="slide falbontas" data-title="Falbontás" data-dur="45">
+  <p class="kicker in" style="--d:.1s">Bemutatkozás · amit ma csinálok</p>
+  <h2 class="in" style="--d:.18s">A munkám egy része: <span class="gt">falakat bontani</span></h2>
+  <div class="fb-grid">
+    <div class="fb-gif in" style="--d:.3s"><img src="../assets/falbontas.gif" alt="Kalapácsos figura szétveri a falat"></div>
+  </div>
+  <aside class="notes"><ul>
+    <li>A munkám egy része ma az, hogy ezeket a falakat bontom: „miért nem lehet nálunk AI-t használni vagy automatizálni”.</li>
+    <li>Ezek többsége félelem vagy megszokás, nem valódi akadály. Az adatbiztonságra és a jogi kérdésekre van megoldás.</li>
+    <li>Ha a fal ledől: a túloldalon kreativitás és produktivitás vár. Az ismétlődő munkát átveszi a gép, nektek az érdekes rész marad.</li>
+  </ul></aside>
+</section>
+
+</div></div>
+<div class="ov" id="ov" aria-hidden="true">
+  <div class="ov-head">
+    <div><h3>Rólam – összes dia</h3><p>Kattints egy diára az ugráshoz · Esc: vissza</p></div>
+    <div class="tools"><span class="hint">A megnyíló nyomtatási ablakban válaszd a „Mentés PDF-ként” célt.</span><button class="ov-btn" id="pdfbtn" type="button">⤓ PDF letöltése</button><button class="ov-btn ghost" id="ovclose" type="button">Bezárás</button></div>
+  </div>
+  <div class="ov-grid" id="ovgrid"></div>
+</div>
+<div id="print" aria-hidden="true"></div>
+<div class="bar" id="bar"></div>
+<nav class="chrome">
+  <span>← → lapozás · Esc összes dia · N előadói nézet · F teljes képernyő</span>
+  <div class="right"><button class="tbtn" id="bov" aria-label="Összes dia">▦</button><button class="tbtn" id="bfs" aria-label="Teljes képernyő">⛶</button><button id="bprev" aria-label="Előző">←</button><span id="count"></span><button id="bnext" aria-label="Következő">→</button></div>
+</nav>
+<div class="rot">↻ Fordítsd el a telefont a nagyobb nézethez</div>
+<script src="../assets/qrcode.min.js"></script>
+<script src="../assets/deck.js"></script>
+</body>
+</html>

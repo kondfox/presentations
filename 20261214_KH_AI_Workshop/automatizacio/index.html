@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automatizáció – Automatizáció AI segítséggel</title>
+<link rel="stylesheet" href="../assets/deck.css">
+</head>
+<body>
+<div class="backdrop"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+<a class="homelink" href="../">← Témák</a>
+<div class="viewport"><div class="stage" id="stage">
+
+<section class="slide" data-title="Automatizáció" data-dur="30">
+  <p class="kicker in" style="--kc:var(--trio)">Automatizáció · az Attrectónál</p>
+  <h2 class="in" style="--d:.1s;font-size:96px;letter-spacing:-.03em"><span class="gt tri">Automatizáció</span></h2>
+  <p class="lead2 in" style="--d:.2s">Három folyamat, amit AI-jal és programmal automatizáltunk.</p>
+  <div class="stories" style="grid-template-columns:repeat(3,1fr)">
+    <button class="story in" style="--d:0.35s;--c:var(--violet)" data-go="1"><span class="ic">⚡</span><span class="nr">01</span><b>Konfiguráció</b><span><code>/peti</code>: táblázatból kész konfigurációk</span></button>
+    <button class="story in" style="--d:0.47s;--c:var(--pink)" data-go="2"><span class="ic">🎨</span><span class="nr">02</span><b>Kampánykészítés</b><span><code>/campaign-config</code>: táblázatból márkázott alkalmazás</span></button>
+    <button class="story in" style="--d:0.59s;--c:var(--prog)" data-go="3"><span class="ic">🏙️</span><span class="nr">03</span><b>Licitálás</b><span>egy New York-i építésziroda pályázatai</span></button>
+  </div>
+  <aside class="notes"><ul><li>Kattints egy kártyára az ugráshoz. A „← Témák” gomb visz vissza a főoldalra.</li></ul></aside>
+</section>
+
+<section class="slide auto" data-title="konfiguráció" data-dur="45" data-anim="peti">
+  <p class="kicker in" style="--d:.1s;--kc:var(--violet)">Automatizáció · 01 · konfigurációs folyamat</p>
+  <h2 class="in" style="--d:.15s"><code>/peti</code></h2>
+  <p class="takeaway in" style="--d:.3s">Kézzel <b>15 perc</b> egy konfiguráció.<br>Az automatizmus egy táblázatból <b>kb. 1 perc alatt</b> akárhányat elkészít.</p>
+  <div class="box in" style="--d:.2s" id="boxPeti"></div>
+  <aside class="notes"><ul>
+    <li>Ismétlődő, kézi konfigurálás: konfigonként 15 perc.</li>
+    <li>Most egy táblázat a bemenet, a végén ember nézi át a változtatást (pull request).</li>
+    <li>12 konfiguráció: 3 óra helyett kb. 1 perc.</li>
+  </ul></aside>
+</section>
+
+<section class="slide auto" data-title="kampánykészítés" data-dur="45" data-anim="campaign">
+  <p class="kicker in" style="--d:.1s;--kc:var(--pink)">Automatizáció · 02 · kampánykészítés</p>
+  <h2 class="in" style="--d:.15s"><code>/campaign-config</code></h2>
+  <p class="takeaway in" style="--d:.3s">Egy kitöltött táblázatból és egy képmappából márkázott alkalmazás: <b>1 nap helyett kb. 5 perc.</b></p>
+  <div class="box in" style="--d:.2s" id="boxCampaign"></div>
+  <aside class="notes"><ul>
+    <li>Bemenet: testreszabási táblázat és egy mappa képekkel.</li>
+    <li>Kimenet: téma, szövegek, kérdőív, tömörített képek, a végén emberi átnézés.</li>
+    <li>A példában szereplő márka kitalált.</li>
+  </ul></aside>
+</section>
+
+<section class="slide auto" data-title="licitálás" data-dur="45" data-anim="bidding">
+  <p class="kicker in" style="--d:.1s;--kc:var(--prog)">Automatizáció · 03 · egy New York-i építésziroda</p>
+  <h2 class="in" style="--d:.15s">Licitálási folyamat</h2>
+  <p class="takeaway in" style="--d:.3s">Az ajánlatkérésektől a beadott pályázatig. <b>Beadás előtt ember nézi át.</b></p>
+  <div class="box in" style="--d:.2s" id="boxBidding"></div>
+  <aside class="notes"><ul>
+    <li>Beérkező ajánlatkérések: kivonatolás, go / no-go, pályázatvázlat, emberi átnézés, beadás.</li>
+    <li>A példák illusztrációk.</li>
+    
+  </ul></aside>
+</section>
+
+</div></div>
+<div class="ov" id="ov" aria-hidden="true">
+  <div class="ov-head">
+    <div><h3>Automatizáció – összes dia</h3><p>Kattints egy diára az ugráshoz · Esc: vissza</p></div>
+    <div class="tools"><span class="hint">A megnyíló nyomtatási ablakban válaszd a „Mentés PDF-ként” célt.</span><button class="ov-btn" id="pdfbtn" type="button">⤓ PDF letöltése</button><button class="ov-btn ghost" id="ovclose" type="button">Bezárás</button></div>
+  </div>
+  <div class="ov-grid" id="ovgrid"></div>
+</div>
+<div id="print" aria-hidden="true"></div>
+<div class="bar" id="bar"></div>
+<nav class="chrome">
+  <span>← → lapozás · Esc összes dia · N előadói nézet · F teljes képernyő</span>
+  <div class="right"><button class="tbtn" id="bov" aria-label="Összes dia">▦</button><button class="tbtn" id="bfs" aria-label="Teljes képernyő">⛶</button><button id="bprev" aria-label="Előző">←</button><span id="count"></span><button id="bnext" aria-label="Következő">→</button></div>
+</nav>
+<div class="rot">↻ Fordítsd el a telefont a nagyobb nézethez</div>
+<script src="../assets/qrcode.min.js"></script>
+<script src="../assets/deck.js"></script>
+</body>
+</html>

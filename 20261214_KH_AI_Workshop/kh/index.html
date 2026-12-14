@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K&amp;H – Automatizáció AI segítséggel</title>
+<link rel="stylesheet" href="../assets/deck.css">
+</head>
+<body>
+<div class="backdrop"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+<a class="homelink" href="../">← Témák</a>
+<div class="viewport"><div class="stage" id="stage">
+
+<section class="slide" data-title="K&amp;H" data-dur="30">
+  <p class="kicker in" style="--kc:var(--trio)">K&amp;H · Booster 7 kóstoló</p>
+  <h2 class="in" style="--d:.1s;font-size:96px;letter-spacing:-.03em"><span class="gt tri">K&amp;H</span></h2>
+  <p class="lead2 in" style="--d:.2s">Egy alkalmazás, két banki adatsor, és ami mögötte van.</p>
+  <div class="stories" style="grid-template-columns:repeat(3,1fr)">
+    <button class="story in" style="--d:0.35s;--c:var(--ai)" data-go="1"><span class="ic">🎓</span><span class="nr">01</span><b>Képzési riport</b><span>kötelező képzések teljesítése, régiónként</span></button>
+    <button class="story in" style="--d:0.47s;--c:var(--prog)" data-go="3"><span class="ic">🏦</span><span class="nr">02</span><b>Hitelriport</b><span>lakossági hitelkérelmek, elutasítások, csatornák</span></button>
+    <button class="story in" style="--d:0.59s;--c:var(--human)" data-go="4"><span class="ic">🛠️</span><span class="nr">03</span><b>Kérj eszközt az AI-tól</b><span>hogyan készült a program, és miért biztonságos</span></button>
+  </div>
+  <aside class="notes"><ul><li>Kattints egy kártyára az ugráshoz. A „← Témák” gomb visz vissza a főoldalra.</li></ul></aside>
+</section>
+
+<section class="slide s-demo" data-title="Élő demó" data-dur="180">
+  <p class="kicker in" style="--kc:var(--prog)">K&amp;H Riportkészítő · élő demó</p>
+  <h2 class="in" style="--d:.1s"><span class="gt tri">Élő demó</span></h2>
+  <p class="lead2 in" style="--d:.25s">Nyers CSV-ből vezetői riportok, másodpercek alatt.</p>
+  <div class="pipe in" style="--d:.45s">
+    <span class="bx">Nyers CSV</span><span class="ar">→</span><span class="bx p">K&amp;H Riportkészítő</span><span class="ar">→</span>
+    <span class="outs"><span class="bx">PDF</span><span class="bx">Excel</span><span class="bx">HTML</span></span>
+  </div>
+  <aside class="notes"><ul>
+    <li><em>Demó:</em> <code>~/attrecto/k&amp;h/riportkeszito/K&amp;H Riportkészítő.app</code> megnyitása, <code>kepzesi_nyilvantartas_nyers.csv</code> (2026 H2) behúzása, a három riport megnyitása.</li>
+    <li>Fő megállapítás a riportban: a pénzmosás-megelőzési (AML) képzést Észak-Alföldön 68,9% teljesítette, a többi régióban 93,1%.</li>
+    <li>Második CSV-vel (<code>kepzesi_nyilvantartas_2026_H1.csv</code>) is megmutatni: ugyanaz a program, más adat, más megállapítás.</li>
+    <li>Egy demó van: válassz egy adatsort. Hitelhez <code>hitelkerelmek_nyers.csv</code> (2 500 kérelem). Az app a fejlécből ismeri fel, hogy hitel-adatsor. Fő megállapítás: Észak-Magyarországon 28,0% az elutasítási arány, a többi régióban 13,7–19,3%.</li>
+    <li>A másik adatsor eredményét a következő diák mutatják (képzési: #3, hitel: #4), nem kell élőben lefuttatni.</li>
+    <li>Tartalék, ha az app nem indul: <code>Indítás (Terminál).command</code>, vagy terminálból <code>.venv/bin/python reports/riport.py &lt;csv&gt; -o kimenet/</code></li>
+    <li>A demóban szintetikus mintaadat szerepel.</li>
+    <li>Átkötés: hogyan készült ez, és miért nem gond a szenzitív adat?</li>
+  </ul></aside>
+</section>
+
+<section class="slide" data-title="Képzési riport: az eredmény" data-dur="30">
+  <p class="kicker in" style="--kc:var(--prog)">Képzési riport · az eredmény</p>
+  <h2 class="in" style="--d:.1s">Egy CSV-ből három riport</h2>
+  <div class="results">
+    <div class="res in" style="--d:.25s"><div data-zoom class="shot fit"><img src="../assets/riport/kepzes/app.jpg" alt="A K&amp;H Riportkészítő alkalmazás"></div><b>Az alkalmazás</b><span>ide húzom be a CSV-t</span></div>
+    <div class="res in" style="--d:.4s"><div data-zoom class="shot"><img src="../assets/riport/kepzes/pdf.jpg" alt="PDF vezetői összefoglaló"></div><b>PDF</b><span>vezetői összefoglaló</span></div>
+    <div class="res in" style="--d:.55s"><div data-zoom class="shot left"><img src="../assets/riport/kepzes/xlsx.jpg" alt="Excel képzési riport"></div><b>Excel</b><span>képzési riport a sablon alapján</span></div>
+    <div class="res in" style="--d:.7s"><div data-zoom class="shot"><img src="../assets/riport/kepzes/html.jpg" alt="Interaktív HTML riport"></div><b>HTML</b><span>interaktív, szűrhető riport</span></div>
+  </div>
+  <p class="finding in" style="--d:.85s"><b>A riport magától megtalálja:</b> a pénzmosás-megelőzési képzést Észak-Alföldön <span class="hi">68,9%</span> teljesítette, a többi régióban 93,1%.</p>
+  <div class="dl in" style="--d:1s"><a href="../riportok/kepzesi_nyilvantartas_nyers.csv" download><i>⤓</i>Nyers CSV</a><a href="../riportok/kepzesi_riport_interaktiv.html" target="_blank" rel="noopener"><i>↗</i>Interaktív riport</a><a href="../riportok/kepzesi_vezetoi_osszefoglalo.pdf" target="_blank" rel="noopener"><i>⤓</i>PDF vezetői összefoglaló</a></div>
+  <aside class="notes"><ul>
+    <li>Kattints egy képre: teljes méretben nyílik meg (görgethető), kattintás vagy Esc zárja.</li><li>Az interaktív riport és a PDF a gombokkal megnyitható, utólag is (a diák linkjén).</li>
+    <li>A képeken szintetikus mintaadat látható.</li>
+  </ul></aside>
+</section>
+
+<section class="slide" data-title="Hitelriport: az eredmény" data-dur="30">
+  <p class="kicker in" style="--kc:var(--prog)">Hitelriport · az eredmény</p>
+  <h2 class="in" style="--d:.1s">Egy CSV-ből három riport</h2>
+  <div class="results">
+    <div class="res in" style="--d:.25s"><div data-zoom class="shot fit"><img src="../assets/riport/hitel/app.jpg" alt="A K&amp;H Riportkészítő alkalmazás"></div><b>Az alkalmazás</b><span>ide húzom be a CSV-t</span></div>
+    <div class="res in" style="--d:.4s"><div data-zoom class="shot"><img src="../assets/riport/hitel/pdf.jpg" alt="PDF vezetői összefoglaló"></div><b>PDF</b><span>vezetői összefoglaló</span></div>
+    <div class="res in" style="--d:.55s"><div data-zoom class="shot left"><img src="../assets/riport/hitel/xlsx.jpg" alt="Excel hitelriport"></div><b>Excel</b><span>hitelriport a sablon alapján</span></div>
+    <div class="res in" style="--d:.7s"><div data-zoom class="shot"><img src="../assets/riport/hitel/html.jpg" alt="Interaktív HTML riport"></div><b>HTML</b><span>interaktív, szűrhető riport</span></div>
+  </div>
+  <p class="finding in" style="--d:.85s"><b>A riport magától megtalálja:</b> Észak-Magyarországon <span class="hi">28,0%</span> az elutasítási arány, a többi régióban 13,7–19,3%.</p>
+  <div class="dl in" style="--d:1s"><a href="../riportok/hitelkerelmek_nyers.csv" download><i>⤓</i>Nyers CSV</a><a href="../riportok/hitel_riport_interaktiv.html" target="_blank" rel="noopener"><i>↗</i>Interaktív riport</a><a href="../riportok/hitel_vezetoi_osszefoglalo.pdf" target="_blank" rel="noopener"><i>⤓</i>PDF vezetői összefoglaló</a></div>
+  <aside class="notes"><ul>
+    <li>Kattints egy képre: teljes méretben nyílik meg (görgethető), kattintás vagy Esc zárja.</li><li>Az interaktív riport és a PDF a gombokkal megnyitható, utólag is (a diák linkjén).</li>
+    <li>A képeken szintetikus mintaadat látható.</li>
+  </ul></aside>
+</section>
+
+<section class="slide s6" data-title="A félelem" data-dur="60" data-steps="1">
+  <p class="kicker in" style="--kc:var(--pink)">Kérj eszközt · a riport</p>
+  <div class="fear in" style="--d:.15s"><span class="tag">A félelem</span><blockquote>„Szenzitív adatokkal dolgozom, ezért nem használhatok AI-t.”</blockquote></div>
+  <div class="turn f1">
+    <p class="no">Ne a feladatot add az AI-nak.</p>
+    <p class="yes"><span class="gt tri">Kérj tőle eszközt.</span></p>
+  </div>
+  <aside class="notes"><ul>
+    <li>Bankban ez a leggyakoribb akadály: banktitok, GDPR, belső szabályzatok.</li>
+    <li>Az aggodalom jogos: valós ügyfél- vagy munkavállalói adat nem tölthető fel felhős AI-ba.</li>
+    <li>A képzési nyilvántartás is személyes adat, ezért ezen mutatom meg a megoldást.</li>
+    <li><em>Kattintásra jön a fordulat.</em></li>
+  </ul></aside>
+</section>
+
+<section class="slide s7" data-title="Két út ugyanahhoz a riporthoz" data-dur="90" data-steps="1">
+  <p class="kicker in" style="--kc:var(--trio)">Kérj eszközt · a riport</p>
+  <h2 class="in" style="--d:.1s">Két út ugyanahhoz a riporthoz</h2>
+  <div class="ways">
+    <div class="way bad in" style="--d:.25s">
+      <h3>Az AI készíti a riportot</h3>
+      <div class="pipe"><span class="bx d">Valós CSV</span><span class="ar">→</span><span class="bx a">AI</span><span class="ar">→</span><span class="bx">Riport</span></div>
+      <ul>
+        <li>A szenzitív adat az AI-hoz kerül.</li>
+        <li>Kétszer futtatva kétféle eredményt adhat.</li>
+        <li>Tévedhet a számokban.</li>
+      </ul>
+    </div>
+    <div class="way good">
+      <h3>Az AI készíti a programot, a program a riportot</h3>
+      <div class="pipe"><span class="when">Egyszer</span><span class="bx h">Sablon + mintaadat</span><span class="ar">→</span><span class="bx a">AI</span><span class="ar">→</span><span class="bx p">Program</span></div>
+      <div class="pipe" style="margin-top:12px"><span class="when">Minden alkalommal</span><span class="bx d">Valós CSV</span><span class="ar">→</span><span class="bx p">Program</span><span class="ar">→</span><span class="bx">Riport</span></div>
+      <ul>
+        <li>A valós adat nem kerül az AI-hoz, a program házon belül fut.</li>
+        <li>Ugyanarra a bemenetre mindig ugyanazt a kimenetet adja.</li>
+        <li>Futás közben nincs AI, így nincs, ami hallucináljon.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Bal oldal: amitől joggal féltek. Adat kimegy, nem determinisztikus, hallucinálhat.</li>
+    <li>Jobb oldal: az AI csak a sablont, az oszlopszerkezetet és mintaadatot lát.</li>
+    <li>A program ellenőrizhető, tesztelhető, auditálható. Az AI egyszer dolgozik rajta.</li>
+  </ul></aside>
+</section>
+
+<section class="slide" data-title="Mit kapott az AI?" data-dur="60">
+  <p class="kicker in" style="--kc:var(--human)">Kérj eszközt · a bemenet</p>
+  <h2 class="in" style="--d:.1s">Mit kapott az AI?</h2>
+  <div class="gave">
+    <div class="fcard in" style="--d:.25s;--c:var(--violet)"><span class="ext">CSV</span><b>Képzési minta</b><code>kepzesi_nyilvantartas_nyers.csv</code><p>2 306 képzési kiírás, 682 kitalált munkavállaló, 20 oszlop.</p></div>
+    <div class="fcard in" style="--d:.35s;--c:var(--ai)"><span class="ext">CSV</span><b>Hitel minta</b><code>hitelkerelmek_nyers.csv</code><p>2 500 kitalált lakossági hitelkérelem, 24 oszlop.</p></div>
+    <div class="fcard in" style="--d:.45s;--c:var(--coral)"><span class="ext">MAPPA</span><b>Sablonok</b><code>templates/</code><p>Excel-, PDF- és HTML-sablon mindkét adatsorhoz, helyőrzőkkel.</p></div>
+    <div class="fcard in" style="--d:.55s;--c:var(--lemon)"><span class="ext">WEB</span><b>Arculat</b><code>kh.hu + kh_logo.svg</code><p>Színek, logó.</p></div>
+  </div>
+  <div class="notgave in" style="--d:.8s"><span class="x">✕</span><div><b>Valós ügyféladatot nem kapott.</b><span>Ugyanaz az oszlopszerkezet, kitalált sorokkal: ennyi elég a program megírásához.</span></div></div>
+  <aside class="notes"><ul>
+    <li>Két csatolt CSV, egy sablonmappa és egy weboldal címe. A logó a sablonmappában volt.</li>
+    <li>A minta CSV-ket és a sablonokat is AI-jal készítettem előtte, külön lépésben; a tartalmuk kitalált.</li>
+    <li>Ha nincs mintaadat: az oszlopnevek és pár kézzel írt sor is elég.</li>
+  </ul></aside>
+</section>
+
+<section class="slide s9" data-title="Az instrukció" data-dur="120" data-steps="7">
+  <p class="kicker in" style="--kc:var(--human)">Kérj eszközt · az instrukció, szó szerint</p>
+  <div class="pgrid">
+    <div class="prompt in" style="--d:.15s">
+      <div class="files"><span>hitelkerelmek_nyers.csv</span><span>kepzesi_nyilvantartas_nyers.csv</span></div>
+      <p><mark class="k1">Készíts egy desktop alkalmazást (elég ha a jelenlegi Mac-emen képes futni), ami képzési és hitelezési riportokat tud készíteni CSV fájlban lévő nyers adatokból.</mark><sup class="k1">1</sup></p>
+      <p><mark class="k2">Csatoltam minta nyers CSV adatsorokat, a programnak ilyen CSV input fájlokkal kell tudni dolgoznia.</mark><sup class="k2">2</sup> A CSV fájlokat drag and drop szeretném az alkalmazásba húzni.</p>
+      <p>Egyszerre mindig csak egyetlen és egyféle nyers adatsorral szeretnék dolgozni, vagy egy képzési vagy egy hitel CSV lesz az input.</p>
+      <p><mark class="k3">A ~/attrecto/k&amp;h/templates mappában találsz sablonokat, a program futása során a nyers CSV adatokból ezen template-ek alapján kell készítenie riportokat.</mark><sup class="k3">3</sup></p>
+      <p>Az elkészült riportokat le kell tudnom tölteni a számítógépemre.<br><mark class="k4">Az alkalmazás designja alkalmazkodjon a K&amp;H bank designjához: https://www.kh.hu/</mark><sup class="k4">4</sup></p>
+      <p><mark class="k5">A riport készítő logikák külön scriptekben tárolódjanak, hogy azokat a desktop alkalmazástól függetlenül, akár terminálból is tudjam külön futtatni.</mark><sup class="k5">5</sup></p>
+      <p><mark class="k6">Törekedj az egyszerűségre, ne gondold túl a feladatot</mark><sup class="k6">6</sup>, nincs szükség egy mindent tudó, nagyon okos alkalmazásra, koncentrálj a célfeladatra: CSV-ből egyéb formátumú riportok generálása.</p>
+      <p><mark class="k7">A program a futása során nem használhat AI-t a riport elkészítésére, a riport generálásnak programatikusnak kell lennie.</mark><sup class="k7">7</sup></p>
+    </div>
+    <div class="anns">
+      <div class="ann k1"><i>1</i><div><b>Cél és keretek</b><span>Mit kérek, és hol kell futnia.</span></div></div>
+      <div class="ann k2"><i>2</i><div><b>Bemenet, mintával</b><span>Példát mutatok, nem magyarázom az oszlopokat.</span></div></div>
+      <div class="ann k3"><i>3</i><div><b>Kimenet, sablonnal</b><span>A sablon mondja meg, mi a jó eredmény.</span></div></div>
+      <div class="ann k4"><i>4</i><div><b>Kinézet</b><span>Egy link elég az arculathoz.</span></div></div>
+      <div class="ann k5"><i>5</i><div><b>Felépítés</b><span>A riportlogika az apptól külön is futtatható.</span></div></div>
+      <div class="ann k6"><i>6</i><div><b>Fék</b><span>Kimondom, mire nincs szükség.</span></div></div>
+      <div class="ann k7"><i>7</i><div><b>A kulcsmondat</b><span>Futás közben nincs AI: a riportot program számolja.</span></div></div>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Ez a teljes első üzenet, változtatás nélkül. Nincs benne programozói szakszó.</li>
+    <li><em>Hét kattintás: pontonként emeli ki az instrukció részeit.</em></li>
+    <li>Amit egy új kollégának is elmondanék: cél, bemenet, elvárt kimenet, keretek.</li>
+    <li>A 7. pont miatt marad a riport determinisztikus és hallucinációmentes.</li>
+    <li>Eszköz: Claude Code. A teljes workshopon olyan eszközzel dolgozunk, amihez nálatok hozzáférés van.</li>
+  </ul></aside>
+</section>
+
+<section class="slide" data-title="A folyamat" data-dur="75">
+  <div class="clockrow">
+    <div>
+      <p class="kicker in" style="--kc:var(--ai)">Kérj eszközt · a folyamat</p>
+      <h2 class="in" style="--d:.1s">Mit csinált az AI?</h2>
+    </div>
+    <div class="bigtime in" style="--d:.2s"><b>11 perc 39 mp</b><span>az első instrukciótól a működő alkalmazásig</span></div>
+  </div>
+  <div class="phbar">
+    <i style="--s:69;--k:0;--c:var(--human)"></i><i style="--s:148;--k:1;--c:var(--violet)"></i><i style="--s:74;--k:2;--c:var(--ai)"></i>
+    <i style="--s:240;--k:3;--c:var(--coral)"></i><i style="--s:75;--k:4;--c:var(--prog)"></i><i style="--s:93;--k:5;--c:var(--lemon)"></i>
+  </div>
+  <div class="phends in" style="--d:.4s"><span>18:26:34</span><span>18:38:13</span></div>
+  <div class="phases">
+    <div class="ph in" style="--d:.5s;--c:var(--human)"><div class="top"><b>1 · Megismerés</b><span class="t">1:09</span></div><p>Megnézte a CSV-ket, a sablonokat és egy korábbi appot mintának.</p></div>
+    <div class="ph in" style="--d:.6s;--c:var(--violet)"><div class="top"><b>2 · Adatmodulok</b><span class="t">2:28</span></div><p>Képzési és hitel mutatók, a kontrollszámokkal összevetve.</p></div>
+    <div class="ph in" style="--d:.7s;--c:var(--ai)"><div class="top"><b>3 · Excel és HTML</b><span class="t">1:14</span></div><p>Kitölti a sablonokat. Teszt: nem maradt kitöltetlen helyőrző.</p></div>
+    <div class="ph in" style="--d:.8s;--c:var(--coral)"><div class="top"><b>4 · PDF-riport</b><span class="t">4:00</span></div><p>Megírta, megnézte a kész oldalakat, és javította az elrendezést.</p></div>
+    <div class="ph in" style="--d:.9s;--c:var(--prog)"><div class="top"><b>5 · Asztali alkalmazás</b><span class="t">1:15</span></div><p>Behúzós felület K&amp;H-arculattal, indítóikonnal.</p></div>
+    <div class="ph in" style="--d:1s;--c:var(--lemon)"><div class="top"><b>6 · Tesztelés</b><span class="t">1:33</span></div><p>Négy minta-CSV, a valódi ablak, használati útmutató.</p></div>
+  </div>
+  <p class="footline in" style="--d:1.2s">Közben nem kérdezett vissza. A végén <b>leírta, mit nem tudott kipróbálni</b>, és miben tér el a sablontól.</p>
+  <aside class="notes"><ul>
+    <li>Az időpontok a beszélgetés naplójából származnak (2026. december 13.).</li>
+    <li>A sáv arányos: a legtöbb idő az adatmodulokra és a PDF-re ment.</li>
+    <li>Mintának a gépen lévő korábbi riportkészítő appomat használta (egy biztosítós demóhoz készült), ezért ment ilyen gyorsan.</li>
+    <li>Magát ellenőrizte: kijöttek a sablonleírás kontrollszámai (pl. AML-képzés, Észak-Alföld: 68,9%).</li>
+    <li>Amit jelzett: az egeres behúzást nem tudta kézzel kipróbálni; a sablonleírás egyik kontrollszáma (93,0%) eltér a leírt szabálytól (93,1%), a program a szabályt követi.</li>
+  </ul></aside>
+</section>
+
+<section class="slide s12" data-title="A minta kicsiben: a riport" data-dur="60" data-steps="3">
+  <p class="kicker in" style="--kc:var(--trio)">Kérj eszközt · a minta kicsiben</p>
+  <h2 class="in" style="--d:.1s;font-size:54px">A riport</h2>
+  <div class="dia in" style="--d:.2s">
+    <div class="zone z-ai"><span class="zl">AI</span></div>
+    <div class="zone z-in"><span class="zl">Házon belül</span></div>
+    <svg viewBox="0 0 1408 460">
+      <defs>
+        <marker id="mh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--human);stroke:none"/></marker>
+        <marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ai);stroke:none"/></marker>
+        <marker id="mp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--prog);stroke:none"/></marker>
+      </defs>
+      <path class="f2 flat flowing" d="M538,111 H200 V184" style="stroke:var(--human)" marker-end="url(#mh)"/>
+      <path class="f3 flat flowing" d="M372,250 H970 V284" style="stroke:var(--ai)" marker-end="url(#ma)"/>
+      <path class="f3 flat flowing" d="M712,355 H764" style="stroke:var(--prog)" marker-end="url(#mp)"/>
+      <path class="f3 flat flowing" d="M1152,355 H1222" style="stroke:var(--prog)" marker-end="url(#mp)"/>
+      <path class="f3 flat flowing" d="M1300,274 V111 H928" style="stroke:var(--human);stroke-width:2.5" marker-end="url(#mh)"/>
+    </svg>
+    <div class="card h f1" style="left:540px;top:56px;width:386px;height:110px"><i class="no">1</i><b>Ember</b><span>igény, sablon, ellenőrzés</span></div>
+    <span class="albl f2 c-human" style="left:36px;top:76px">sablon · oszlopszerkezet · mintaadat</span>
+    <div class="card a f2" style="left:30px;top:190px;width:340px;height:120px"><i class="no">2</i><b>AI</b><span>megírja a programot</span></div>
+    <span class="albl f3 c-ai" style="left:540px;top:216px">a program</span>
+    <div class="pill f3" style="left:540px;top:320px;width:170px;height:70px">Valós CSV</div>
+    <div class="card p f3" style="left:770px;top:290px;width:380px;height:130px"><i class="no">3</i><b>Program</b><span style="font-size:21px">a valós CSV-ből PDF-, XLSX- és HTML-riport, házon belül</span></div>
+    <div class="pill f3" style="left:1228px;top:278px;width:144px;height:46px">PDF</div>
+    <div class="pill f3" style="left:1228px;top:332px;width:144px;height:46px">XLSX</div>
+    <div class="pill f3" style="left:1228px;top:386px;width:144px;height:46px">HTML</div>
+    <span class="albl f3 c-human" style="left:1066px;top:78px">ellenőrzés</span>
+  </div>
+  <aside class="notes"><ul>
+    <li>Összefoglaló ábra: ugyanez a minta bármilyen riportra.</li>
+    <li>Három lépéstípus: ember, AI, program.</li>
+    <li><em>Az ábrán: a valós adat útja végig házon belül marad, az AI-t elkerüli.</em></li>
+  </ul></aside>
+</section>
+
+</div></div>
+<div class="ov" id="ov" aria-hidden="true">
+  <div class="ov-head">
+    <div><h3>K&amp;H – összes dia</h3><p>Kattints egy diára az ugráshoz · Esc: vissza</p></div>
+    <div class="tools"><span class="hint">A megnyíló nyomtatási ablakban válaszd a „Mentés PDF-ként” célt.</span><button class="ov-btn" id="pdfbtn" type="button">⤓ PDF letöltése</button><button class="ov-btn ghost" id="ovclose" type="button">Bezárás</button></div>
+  </div>
+  <div class="ov-grid" id="ovgrid"></div>
+</div>
+<div id="print" aria-hidden="true"></div>
+<div class="bar" id="bar"></div>
+<nav class="chrome">
+  <span>← → lapozás · Esc összes dia · N előadói nézet · F teljes képernyő</span>
+  <div class="right"><button class="tbtn" id="bov" aria-label="Összes dia">▦</button><button class="tbtn" id="bfs" aria-label="Teljes képernyő">⛶</button><button id="bprev" aria-label="Előző">←</button><span id="count"></span><button id="bnext" aria-label="Következő">→</button></div>
+</nav>
+<div class="rot">↻ Fordítsd el a telefont a nagyobb nézethez</div>
+<script src="../assets/qrcode.min.js"></script>
+<script src="../assets/deck.js"></script>
+</body>
+</html>
