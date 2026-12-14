@@ -4,6 +4,13 @@
   const stage = document.getElementById('stage');
   const countEl = document.getElementById('count');
   const bar = document.getElementById('bar');
+  let EMBED = false; try { EMBED = window.top !== window; } catch (e) { EMBED = true; }
+  // A főoldal keretében: a „← Témák” a keretet zárja be (oldalváltás nélkül, így marad a teljes képernyő)
+  if (EMBED) document.addEventListener('click', e => {
+    const a = e.target.closest('a.homelink, a.rd-back');
+    if (!a) return;
+    e.preventDefault(); e.stopPropagation(); parent.postMessage({ khdeck: 'home' }, '*');
+  }, true);
   const TOUCH = matchMedia('(hover: none) and (pointer: coarse)').matches || /[?&]touch\b/.test(location.search);
   document.body.classList.toggle('touch', TOUCH);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -634,6 +641,14 @@ document.querySelectorAll('.slide[data-anim]').forEach(s => {
   function next() { if (step < stepsOf(slides[cur])) setStep(step + 1); else go(cur + 1); }
   function prev() { if (step > 0) setStep(step - 1); else go(cur - 1, true); }
 
+  /* Teljes képernyő. Ha a főoldal keretben nyitotta meg (teljes képernyős módban), a főoldal kezeli,
+     így a témák közti váltáskor sem lép ki belőle a böngésző. */
+  function toggleFs() {
+    if (EMBED) { parent.postMessage({ khdeck: 'fs' }, '*'); return; }
+    const d = document.documentElement;
+    if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else { const r = (d.requestFullscreen || d.webkitRequestFullscreen).call(d); if (r && r.catch) r.catch(() => {}); }
+  }
   function onKey(e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key;
@@ -646,7 +661,7 @@ document.querySelectorAll('.slide[data-anim]').forEach(s => {
     else if (k === 'End') go(slides.length - 1);
     else if (k === 'n' || k === 'N') openPresenter();
     else if (k === 't' || k === 'T') resetTimer();
-    else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
+    else if (k === 'f' || k === 'F') { e.preventDefault(); toggleFs(); }
   }
   document.addEventListener('keydown', onKey);
   document.addEventListener('click', e => {
@@ -657,7 +672,7 @@ document.querySelectorAll('.slide[data-anim]').forEach(s => {
   document.getElementById('bnext').onclick = next;
   document.getElementById('bov').onclick = () => openOv();
   const bfs = document.getElementById('bfs');
-  if (document.fullscreenEnabled) bfs.onclick = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); };
+  if (EMBED || document.fullscreenEnabled || document.webkitFullscreenEnabled) bfs.onclick = toggleFs;
   else bfs.remove(); // iPhone-on nincs teljes képernyős mód
   // Húzás: csak a vízszintes, és csak ha nincs ránagyítva a dia
   let tx = null, ty = 0;

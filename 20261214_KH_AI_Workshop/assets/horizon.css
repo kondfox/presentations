@@ -67,3 +67,7 @@ body { background: var(--bg); color: var(--fg); font-family: var(--body); -webki
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Teljes képernyős témanézet a főoldalon belül (F) */
+#topic { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; z-index: 1000; background: #fff; display: none; }
+#topic.open { display: block; }
