@@ -996,3 +996,16 @@ body.reading .viewport, body.reading .chrome, body.reading .bar, body.reading .b
   body.touch .homelink::before { display: none; }
   body.touch .homelink::after { content: "⌂"; font-size: 22px; line-height: 1; }
 }
+
+/* ---------- Telefon/tablet: könnyített megjelenítés (iOS Safari memóriakorlát miatt) ----------
+   Érintőképernyőn nincs CSS-filter (fehér köd, elmosás), nincs üveghatás és nincs végtelenített háttéranimáció. */
+body.touch *, body.touch *::before, body.touch *::after { filter: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+body.touch .gt, body.touch .backdrop::after, body.touch .portrait .glow, body.touch .falbontas .rays, body.touch .spark { animation: none !important; }
+body.touch .backdrop i { display: none !important; }
+body.touch .portrait .glow { display: none; }
+body.touch .rd-item { content-visibility: auto; contain-intrinsic-size: auto 240px; }
+body.touch .rd-head { background: #fff; }
+.rd-img { background: #fff; }
+.rd-img img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* A ⚡ helyett SVG villám (a 200 px-es színes emoji iPhone-on túl sok memóriát evett) */
+.talk .tcard .big svg { display: block; margin-top: 18px; color: #00aeef; }

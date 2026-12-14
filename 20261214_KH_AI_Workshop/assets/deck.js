@@ -689,6 +689,7 @@ document.querySelectorAll('.slide[data-anim]').forEach(s => {
     c.querySelectorAll('[id]').forEach(el => { if (!el.closest('svg')) el.removeAttribute('id'); });
     return c;
   }
+  window.__staticClone = staticClone; // a mobil előnézeti képek generálásához
   function sizeOv() { const f = ovGrid.querySelector('.tframe'); if (f) ov.style.setProperty('--ts', f.clientWidth / 1600); }
   function markOv() { [...ovGrid.children].forEach((t, i) => t.classList.toggle('sel', i === ovSel)); }
   function openOv() {
@@ -750,10 +751,8 @@ document.querySelectorAll('.slide[data-anim]').forEach(s => {
       if (!rdList.children.length) slides.forEach((sl, i) => {
         const d = document.createElement('div');
         d.className = 'rd-item';
-        d.innerHTML = `<div class="tframe"><div class="tscale pagebg"></div></div><span class="cap"><b>${i + 1}</b>${sl.dataset.title}</span>`;
-        const c = staticClone(i);
-        c.querySelectorAll('iframe, video').forEach(el => el.remove());
-        d.querySelector('.tscale').appendChild(c);
+        // Előre lerenderelt képek (mobil/N.jpg): a telefonnak nem kell a teljes dia-DOM-ot kirajzolnia
+        d.innerHTML = `<div class="tframe rd-img"><img src="mobil/${i + 1}.jpg" alt="" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async" width="1600" height="900"></div><span class="cap"><b>${i + 1}</b>${sl.dataset.title}</span>`;
         rdList.appendChild(d);
       });
       if (ovOpen) closeOv();
